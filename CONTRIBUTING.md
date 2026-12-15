@@ -68,7 +68,7 @@ rollback automatique sur le déploiement précédent.
 ## Règles non négociables
 
 1. **Rien n'est codé sur une supposition non vérifiée.** Si un détail technique n'est pas
-   confirmé, on le teste en vrai et on l'écrit dans `RESEARCH.md` — ou on écrit
+   confirmé, on le teste en vrai et on l'écrit dans la PR — ou on écrit
    explicitement qu'il n'est pas confirmable.
 2. **Chaque appel à une API externe a une gestion d'erreur propre.** Timeout, rate limit,
    donnée incomplète : les trois cas sont traités, jamais supposés absents.
@@ -117,11 +117,11 @@ liste les variables attendues, sans valeur.
 
 ## Convention de commit
 
-Préfixer par l'identifiant de tâche de `TASKS.md` :
+Une phrase qui dit ce que le commit change et pourquoi, en français :
 
 ```
-T3.2 holders: pagination Blockscout + exclusion du pool
-T0.8 ci: alias staging après déploiement
+Détenteurs : le pool de la courbe n'est plus compté comme un détenteur
+CI : alias staging après déploiement
 ```
 
 ## Tests

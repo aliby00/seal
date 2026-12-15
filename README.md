@@ -90,13 +90,11 @@ RPC.
 
 ## Documents
 
-|                                            |                                                                        |
-| ------------------------------------------ | ---------------------------------------------------------------------- |
-| [`RESEARCH.md`](RESEARCH.md)               | ce qui a été mesuré, ce qui vient d'une doc, ce qui reste non confirmé |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md)       | comment les pièces s'assemblent                                        |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)       | branches, pipelines, règles non négociables                            |
-| [`TASKS.md`](TASKS.md)                     | plan de développement                                                  |
-| [`docs/launchpads.md`](docs/launchpads.md) | launchpads, graduation et pools lus sur Solana                         |
+|                                            |                                                |
+| ------------------------------------------ | ---------------------------------------------- |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md)       | comment les pièces s'assemblent                |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)       | branches, pipelines, règles non négociables    |
+| [`docs/launchpads.md`](docs/launchpads.md) | launchpads, graduation et pools lus sur Solana |
 
 ## Coût
 
@@ -125,8 +123,6 @@ Les tests couvrent desktop et mobile 375 px, clair et sombre, validation, attent
 complétude, mode hors-ligne, erreurs et nouvelles tentatives, ainsi que les contrôles
 d'accessibilité automatisés axe. Ils tournent également dans le CI. Les captures
 et rapports sont écrits dans `/tmp`, jamais commités.
-
-Voir [FRONTEND-DIRECTION.md](FRONTEND-DIRECTION.md) pour les références et les choix.
 
 L'entrée immersive et l'analyse partagent un paysage original de montagnes et de
 brume. Le scroll natif pilote une avancée douce dans les nuages, puis révèle le
