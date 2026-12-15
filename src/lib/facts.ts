@@ -20,10 +20,10 @@ import { buildSupplyFlow, type SupplyFlow } from './supply-flow';
  * There is no overall score here, on purpose: SEAL shows what each source
  * observed, and never folds them into a grade.
  *
- * TODO-SOLANA: this is the screen's shape from the Robinhood Chain reports,
- * kept so the UI compiles while it is rewritten for Solana. `toFacts` fills
- * it from the Solana report; the fields only EVM reads had (v4 fees, the
- * ETH graduation threshold, pons origins) stay absent or null. The new UI should read the TokenReport blocks instead.
+ * This is the screen's shape. `toFacts` fills it from the Solana report;
+ * fields with no Solana equivalent (pool fees, a graduation threshold in a
+ * fixed currency, launch origins) stay absent or null. New UI code should
+ * read the TokenReport blocks directly.
  */
 export type ReportFacts = {
   /**
@@ -294,8 +294,8 @@ function creatorFacts(report: TokenReport): ReportFacts['creator'] {
       (creator.data.creator ? 1 : 0),
     detailed: tokens.length,
     graduated: count('graduated') + ownGraduation,
-    // TODO-SOLANA: Solana's `dead` (launched over a day ago, no trade in 24 h)
-    // is shown where the EVM screen said "abandoned"; the wording is the UI's.
+    // Solana's `dead` (launched over a day ago, no trade in 24 h) is shown
+    // as "abandoned"; the wording is the UI's.
     abandoned: count('dead'),
     undetermined: count('unknown'),
     active: count('active'),
@@ -413,8 +413,8 @@ export function toFacts(report: TokenReport, options: { funder?: string } = {}):
       ...(market.data.perTradeUsd24h !== undefined
         ? { perTradeUsd24h: market.data.perTradeUsd24h }
         : {}),
-      // TODO-SOLANA: the screen's graduation bar is in ETH; a Solana curve's
-      // progress is in `report.graduation` (tokens sold or quote raised).
+      // A Solana curve's progress is in `report.graduation` (tokens sold or
+      // quote raised); this bar is not drawn from it.
       graduation: null,
     },
   };
@@ -443,7 +443,7 @@ export type TimelineLaunch = {
 const OUTCOME: Record<string, TimelineLaunch['outcome']> = {
   graduated: 'graduated',
   active: 'active',
-  // TODO-SOLANA: see creatorFacts.
+  // Shown as "abandoned": see creatorFacts.
   dead: 'abandoned',
   unknown: 'undetermined',
 };

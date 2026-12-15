@@ -59,11 +59,7 @@ pnpm-debug.log*
 /test-results/
 
 # --- Rendus de marque : sorties de build, on ne versionne que les sources ---
-brand/web/
-brand/video/stills/
 brand/**/*.mp4
-brand/v3/video/out/
-brand/v3/video/stills/
 !.env.example
 
 # Internal documents: never public
